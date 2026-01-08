@@ -18,7 +18,7 @@ A modern job board platform built with Next.js that connects job seekers with co
 
 ## Tech Stack
 
-- **Framework**: [Next.js 15](https://nextjs.org/) (App Router) with Turbopack
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router) with Turbopack
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Database**: [PostgreSQL](https://www.postgresql.org/) with [Prisma](https://www.prisma.io/)
 - **Authentication**: [NextAuth.js v5](https://next-auth.js.org/)
