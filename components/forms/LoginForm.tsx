@@ -1,5 +1,4 @@
 import { SVGProps } from "react";
-import { Button } from "../ui/button";
 import {
   Card,
   CardContent,
@@ -7,7 +6,9 @@ import {
   CardHeader,
   CardTitle,
 } from "../ui/card";
-import { signIn } from "@/app/utils/auth";
+import { auth, signIn } from "@/app/utils/auth";
+import { GeneralSubmitButtons } from "../general/SubmitButtonsTxs";
+import { redirect } from "next/navigation";
 
 const Github = (props: SVGProps<SVGSVGElement>) => (
   <svg
@@ -51,7 +52,11 @@ const Google = (props: SVGProps<SVGSVGElement>) => (
     />
   </svg>
 );
-export default function LoginForm() {
+export default async function LoginForm() {
+  const session = await auth();
+  if (session?.user) {
+    return redirect("/");
+  }
   return (
     <div className="flex flex-col gap-6">
       <Card>
@@ -62,10 +67,20 @@ export default function LoginForm() {
           </CardDescription>
           <CardContent>
             <div className="flex flex-col gap-4">
-              <form>
-                <Button className="w-full" variant={"outline"}>
-                  Login with Google
-                </Button>
+              <form
+                action={async () => {
+                  "use server";
+                  await signIn("google", {
+                    redirectTo: "/",
+                  });
+                }}
+              >
+                <GeneralSubmitButtons
+                  text="Login with Google"
+                  variant={"outline"}
+                  width="w-full"
+                  icon={<Google />}
+                />
               </form>
               <form
                 action={async () => {
@@ -75,9 +90,12 @@ export default function LoginForm() {
                   });
                 }}
               >
-                <Button className="w-full" variant={"outline"}>
-                  Login with Github
-                </Button>
+                <GeneralSubmitButtons
+                  text="Login with Github"
+                  variant={"outline"}
+                  width="w-full"
+                  icon={<Github />}
+                />
               </form>
             </div>
           </CardContent>
