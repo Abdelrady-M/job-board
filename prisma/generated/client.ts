@@ -59,3 +59,28 @@ export type Session = Prisma.SessionModel
  * 
  */
 export type VerificationToken = Prisma.VerificationTokenModel
+/**
+ * Model Authenticator
+ * 
+ */
+export type Authenticator = Prisma.AuthenticatorModel
+/**
+ * Model Company
+ * 
+ */
+export type Company = Prisma.CompanyModel
+/**
+ * Model JobSeeker
+ * 
+ */
+export type JobSeeker = Prisma.JobSeekerModel
+/**
+ * Model JobPost
+ * 
+ */
+export type JobPost = Prisma.JobPostModel
+/**
+ * Model SavedJobPost
+ * 
+ */
+export type SavedJobPost = Prisma.SavedJobPostModel

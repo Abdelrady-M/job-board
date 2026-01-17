@@ -9,7 +9,18 @@
 * 🟢 You can import this file directly.
 */
 
+export const UserType = {
+  COMPANY: 'COMPANY',
+  JOB_SEEKER: 'JOB_SEEKER'
+} as const
+
+export type UserType = (typeof UserType)[keyof typeof UserType]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const JobPostStatus = {
+  DRAFT: 'DRAFT',
+  ACTIVE: 'ACTIVE',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type JobPostStatus = (typeof JobPostStatus)[keyof typeof JobPostStatus]
